@@ -1,0 +1,40 @@
+PY=.venv/bin/python (Python 3.12.3)
+TEST_PY=.venv/bin/python (pytest 9.2.0)
+=== 1/5 自测 pytest ===
+.....................                                                    [100%]
+21 passed in 0.61s
+=== 2/5 设备标识接口静态检查 ===
+BANNED API CHECK: PASS
+=== 3/5 依赖清单检查（无第三方分析 SDK）===
+DEPENDENCY CHECK: PASS
+=== 4/5 收集清单校验（13 个事件）===
+CHECKLIST: PASS（13/13 个事件，用途与保留期齐全）
+=== 5/5 核对 MANIFEST ===
+./.github/workflows/ci.yml: OK
+./.gitignore: OK
+./ACCEPTANCE-EVIDENCE.md: OK
+./DEPENDENCIES.md: OK
+./README.md: OK
+./docs/COLLECTION-CHECKLIST.md: OK
+./evidence/checks-20261127.log: OK
+./evidence/mutation-check-20261127.log: OK
+./evidence/pytest-20261127.log: OK
+./evidence/selftest-setup-sh-20261127.log: OK
+./requirements.txt: OK
+./scripts/check_banned_apis.py: OK
+./scripts/check_dependencies.py: OK
+./scripts/mutation_check.py: OK
+./scripts/validate_checklist.py: OK
+./setup.sh: OK
+./src/tracking/__init__.py: OK
+./src/tracking/banned_apis.py: OK
+./src/tracking/deletion.py: OK
+./src/tracking/events.py: OK
+./src/tracking/filter.py: OK
+./src/tracking/sdk.py: OK
+./tests/conftest.py: OK
+./tests/test_ac1_filter.py: OK
+./tests/test_ac2_deletion.py: OK
+./tests/test_ac3_dependencies.py: OK
+./tests/test_ac4_checklist.py: OK
+SELFTEST: PASS

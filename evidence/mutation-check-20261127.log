@@ -1,0 +1,82 @@
+filter.py sha256 before: 967cdaf05883f41543a8660a7c41f44447d8748c3248f1343b24543cacc2ec0d
+=== PHASE A: 原代码全量 pytest ===
+.....................                                                    [100%]
+21 passed in 0.31s
+PHASE A exit=0
+=== PHASE B: 变异（过滤直通）跑 test_ac1_filter.py ===
+FFFF....                                                                 [100%]
+=================================== FAILURES ===================================
+______________________ test_four_formats_replaced_via_sdk ______________________
+
+    def test_four_formats_replaced_via_sdk():
+        sdk = TrackingSDK()
+        record = sdk.track(
+            "page_view",
+            {
+                # 中性键名：只测值模式，不触发键名兜底。
+                "field_a": "联系 13800138000",
+                "field_b": "证件 110101199001011234",
+                "field_c": "邮箱 test@example.com",
+                "field_d": "卡号 6222021234567890",
+            },
+        )
+>       assert record["props"]["field_a"] == "联系 [PHONE]"
+E       AssertionError: assert '联系 13800138000' == '联系 [PHONE]'
+E         
+E         - 联系 [PHONE]
+E         + 联系 13800138000
+
+tests/test_ac1_filter.py:26: AssertionError
+________________________ test_fifteen_digit_id_replaced ________________________
+
+    def test_fifteen_digit_id_replaced():
+>       assert redact_props({"note": "旧证 110101900101123"}) == {"note": "旧证 [ID]"}
+E       AssertionError: assert {'note': '旧证 110101900101123'} == {'note': '旧证 [ID]'}
+E         
+E         Differing items:
+E         {'note': '旧证 110101900101123'} != {'note': '旧证 [ID]'}
+E         Use -v to get more diff
+
+tests/test_ac1_filter.py:33: AssertionError
+__________________________ test_spaced_card_replaced ___________________________
+
+    def test_spaced_card_replaced():
+>       assert redact_props({"note": "卡 6222 0212 3456 7890"}) == {"note": "卡 [CARD]"}
+E       AssertionError: assert {'note': '卡 6...12 3456 7890'} == {'note': '卡 [CARD]'}
+E         
+E         Differing items:
+E         {'note': '卡 6222 0212 3456 7890'} != {'note': '卡 [CARD]'}
+E         Use -v to get more diff
+
+tests/test_ac1_filter.py:37: AssertionError
+__________________________ test_nested_props_replaced __________________________
+
+    def test_nested_props_replaced():
+        props = {"user": {"phone": "13800138000"}, "tags": ["call 13800138000", "plain"]}
+>       assert redact_props(props) == {
+            "user": {"phone": "[PHONE]"},
+            "tags": ["call [PHONE]", "plain"],
+        }
+E       AssertionError: assert {'user': {'ph...00', 'plain']} == {'user': {'ph...E]', 'plain']}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'tags': ['call 13800138000', 'plain']} != {'tags': ['call [PHONE]', 'plain']}
+E         Use -v to get more diff
+
+tests/test_ac1_filter.py:43: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ac1_filter.py::test_four_formats_replaced_via_sdk - Asserti...
+FAILED tests/test_ac1_filter.py::test_fifteen_digit_id_replaced - AssertionEr...
+FAILED tests/test_ac1_filter.py::test_spaced_card_replaced - AssertionError: ...
+FAILED tests/test_ac1_filter.py::test_nested_props_replaced - AssertionError:...
+4 failed, 4 passed in 0.09s
+PHASE B exit=1
+filter.py sha256 after: 967cdaf05883f41543a8660a7c41f44447d8748c3248f1343b24543cacc2ec0d
+filter.py unchanged: True
+target assertion failed ([PHONE] in output): True
+=== PHASE C: 恢复原代码，全量 pytest ===
+.....................                                                    [100%]
+21 passed in 0.32s
+PHASE C exit=0
+MUTATION CHECK: PASS
